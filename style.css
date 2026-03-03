@@ -1,0 +1,293 @@
+/* ===============================
+   🌙 RESET
+=============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #0f051d, #1a0826);
+    color: #ffd6f0;
+    overflow-x: hidden;
+}
+
+/* ===============================
+   🏷️ TÍTULOS
+=============================== */
+.titulo {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+.subtitulo,
+.subtitulo2 {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 10px auto 40px auto;
+    color: #ffd6f0;
+    opacity: 0.9;
+}
+
+/* ===============================
+   🎵 BOTÃO MÚSICA
+=============================== */
+#botao-musica {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ff4fa3;
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 0 15px rgba(255, 79, 163, 0.6);
+    transition: 0.3s;
+}
+
+#botao-musica:hover {
+    transform: scale(1.05);
+}
+
+/* ===============================
+   📍 TIMELINE
+=============================== */
+.timeline {
+    position: relative;
+    width: 90%;
+    max-width: 1000px;
+    margin: 60px auto;
+}
+
+.linha-central {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(#ff4fa3, transparent);
+    transform: translateX(-50%);
+}
+
+/* ===============================
+   🟪 MOMENTOS
+=============================== */
+.momento {
+    position: relative;
+    width: 45%;
+    margin: 40px 0;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.4s ease;
+}
+
+.momento.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* lados */
+.esquerda {
+    left: 0;
+}
+
+.direita {
+    left: 55%;
+}
+
+/* ===============================
+   🎴 CARD BONITO
+=============================== */
+.momento .conteudo {
+    background: linear-gradient(135deg, #ff7ac6, #ff4da6);
+    border-radius: 20px;
+    padding: 22px;
+    min-height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.25),
+        inset 0 2px 8px rgba(255,255,255,0.25);
+
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* brilho suave */
+.momento .conteudo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 55%);
+    pointer-events: none;
+}
+
+/* hover */
+.momento .conteudo:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow:
+        0 20px 45px rgba(0,0,0,0.35),
+        inset 0 2px 10px rgba(255,255,255,0.35);
+}
+
+/* texto dentro do card */
+.descricao {
+    color: #ffd6f0;
+    font-size: 1.25rem;      /* maior tamanho */
+    font-weight: 600;        /* mais forte */
+    text-align: center;      /* centralizado */
+    word-wrap: break-word;   /* quebra palavras longas */
+    white-space: normal;     /* permite múltiplas linhas */
+    line-height: 1.5;        /* espaçamento entre linhas */
+    z-index: 2;
+}
+
+/* esconder imagem da timeline */
+.imagem-dados {
+    display: none;
+}
+
+/* ===============================
+   💌 MODAL (MELHORADO)
+=============================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 0, 10, 0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.35s;
+}
+
+.modal.ativo {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* caixa central */
+.modal-caixa {
+    background: linear-gradient(180deg, #1a0826, #12061c);
+    padding: 24px;
+    border-radius: 22px;
+    width: min(90vw, 420px);
+    text-align: center;
+    position: relative;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.5),
+        0 0 30px rgba(255,79,163,0.25);
+
+    animation: subir 0.35s ease;
+}
+
+/* animação suave */
+@keyframes subir {
+    from {
+        transform: translateY(40px) scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+#modal-img {
+    width: 80%;
+    max-width: 500px;
+    max-height: 666px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#modal-texto {
+    font-size: 2rem;         /* aumenta o tamanho do texto */
+    line-height: 1.6;          /* deixa mais espaçado */
+    color: #ffd6f0;            /* cor do texto */
+    text-align: center;         /* centraliza */
+    padding: 0 6px;             /* espaçamento lateral */
+    font-weight: 500;
+
+    word-wrap: break-word;      /* quebra palavras longas */
+    white-space: pre-line;      /* respeita quebras \n */
+    margin-top: 12px;           /* espaço entre imagem e texto */
+}
+
+/* botão fechar */
+.fechar {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #ff7ac6;
+    transition: 0.2s;
+}
+
+.fechar:hover {
+    transform: scale(1.2);
+}
+
+/* ===============================
+   ❤️ CORAÇÕES
+=============================== */
+.coracoes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.coracao {
+    position: absolute;
+    bottom: -20px;
+    animation: subirCoracao linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes subirCoracao {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* ===============================
+   📱 RESPONSIVO
+=============================== */
+@media (max-width: 768px) {
+    .linha-central {
+        left: 8px;
+    }
+
+    .momento {
+        width: calc(100% - 40px);
+        left: 20px !important;
+    }
+}
